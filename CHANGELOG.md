@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-30
+
 ### Added
 
 - Hourly Ameren Illinois prices: one device with four sensors (current price, next hour, day average and maximum), low and high thresholds, refresh interval and a "Test the connection" button.
@@ -30,5 +32,6 @@ the notes of the version's GitHub Release.
 
 - First version of the Ameren Power Smart Pricing integration, created from the Gladys JavaScript template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-ameren-power-smart-pricing/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-ameren-power-smart-pricing/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/gboulvin/gladys-ameren-power-smart-pricing/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-ameren-power-smart-pricing/releases/tag/v1.1.0
