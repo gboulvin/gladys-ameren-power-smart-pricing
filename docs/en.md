@@ -1,6 +1,6 @@
 # Ameren Power Smart Pricing
 
-Prix horaires temps réel (Illinois)
+Real-time hourly electricity prices from Ameren Illinois (Power Smart Pricing).
 
 ## Installation
 
@@ -10,11 +10,21 @@ Prix horaires temps réel (Illinois)
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab. No account or API key is needed: the integration reads the public Ameren Illinois prices (United States only).
+
+- **Low / high price threshold** ($/kWh): below the low one the level is _low_, from the high one it is _high_, in between _normal_ (defaults 0.04 and 0.12).
+- **Refresh interval**: how often prices are read (300 s by default).
+- **Test the connection** button: reads the prices now.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Add the **Ameren Power Smart Pricing** device from the Discovery tab. It has four sensors in $/kWh: current price, next hour price, average and maximum of the day. Prices are hourly, in Central time, and are energy prices **without delivery charges**. Ameren publishes tomorrow's prices in the afternoon: around 23:00 the next hour price may be missing, and an hour without a price is skipped (never published as 0).
+
+## Scenes and dashboards
+
+- **Trigger "Price level changed"**: fires when the level moves between low, normal and high (not on the first read). Filter on the new level; variables: `level`, `price`, `next_price`.
+- **Action "Refresh the prices"**: reads the prices now; outputs: `current_price`, `next_price`, `level`.
+- **Widget "Electricity price"**: current and next hour price, level, day average and maximum, with a refresh button.
 
 ## Help
 

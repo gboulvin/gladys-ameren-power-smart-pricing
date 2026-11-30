@@ -3,79 +3,112 @@
   "type": "device",
   "name": "Ameren Power Smart Pricing",
   "description": {
-    "en": "Prix horaires temps réel (Illinois)",
-    "fr": "Intégration Ameren Power Smart Pricing pour Gladys Assistant.",
-    "de": "Ameren Power Smart Pricing-Integration für Gladys Assistant.",
-    "es": "Integración de Ameren Power Smart Pricing para Gladys Assistant."
+    "en": "Real-time hourly electricity prices from Ameren Illinois",
+    "fr": "Prix horaires de l'électricité en temps réel d'Ameren Illinois",
+    "de": "Stündliche Strompreise in Echtzeit von Ameren Illinois",
+    "es": "Precios horarios de electricidad en tiempo real de Ameren Illinois"
   },
   "version": "1.1.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ameren-power-smart-pricing:1.1.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ameren-power-smart-pricing/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": ["US"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the public Ameren Illinois Power Smart Pricing hourly prices. No account, no API key. Prices are energy prices in $/kWh, without delivery charges.",
+        "fr": "Lit les prix horaires publics Power Smart Pricing d'Ameren Illinois. Pas de compte, pas de clé d'API. Ce sont les prix de l'énergie en $/kWh, hors frais de livraison.",
+        "de": "Liest die öffentlichen stündlichen Power-Smart-Pricing-Preise von Ameren Illinois. Kein Konto, kein API-Schlüssel. Energiepreise in $/kWh, ohne Lieferkosten.",
+        "es": "Lee los precios horarios públicos de Power Smart Pricing de Ameren Illinois. Sin cuenta ni clave de API. Son precios de energía en $/kWh, sin cargos de entrega."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.ameren.com/illinois/account/customer-service/bill/power-smart-pricing",
+          "label": {
+            "en": "Ameren Power Smart Pricing",
+            "fr": "Ameren Power Smart Pricing",
+            "de": "Ameren Power Smart Pricing",
+            "es": "Ameren Power Smart Pricing"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
+      "key": "low_threshold",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Low price threshold ($/kWh)",
+        "fr": "Seuil de prix bas ($/kWh)",
+        "de": "Schwelle für niedrigen Preis ($/kWh)",
+        "es": "Umbral de precio bajo ($/kWh)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Below this price, the level is \"low\".",
+        "fr": "En dessous de ce prix, le niveau est « bas ».",
+        "de": "Unter diesem Preis ist das Niveau „niedrig“.",
+        "es": "Por debajo de este precio, el nivel es «bajo»."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "placeholder": {
+        "en": "e.g. 0.04",
+        "fr": "ex. 0.04",
+        "de": "z. B. 0.04",
+        "es": "p. ej. 0.04"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 0.04,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "high_threshold",
+      "type": "number",
+      "label": {
+        "en": "High price threshold ($/kWh)",
+        "fr": "Seuil de prix élevé ($/kWh)",
+        "de": "Schwelle für hohen Preis ($/kWh)",
+        "es": "Umbral de precio alto ($/kWh)"
+      },
+      "description": {
+        "en": "From this price, the level is \"high\".",
+        "fr": "À partir de ce prix, le niveau est « élevé ».",
+        "de": "Ab diesem Preis ist das Niveau „hoch“.",
+        "es": "Desde este precio, el nivel es «alto»."
+      },
+      "placeholder": {
+        "en": "e.g. 0.12",
+        "fr": "ex. 0.12",
+        "de": "z. B. 0.12",
+        "es": "p. ej. 0.12"
+      },
+      "required": false,
+      "default": 0.12,
+      "min": 0,
+      "max": 10
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often prices are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des prix, en secondes (une minute minimum).",
+        "de": "Wie oft die Preise gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se leen los precios, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +118,164 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "price_level_changed",
+      "label": {
+        "en": "Price level changed",
+        "fr": "Niveau de prix modifié",
+        "de": "Preisniveau geändert",
+        "es": "Nivel de precio cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The current price crossed a threshold: low, normal or high.",
+        "fr": "Le prix actuel a franchi un seuil : bas, normal ou élevé.",
+        "de": "Der aktuelle Preis hat eine Schwelle überschritten: niedrig, normal oder hoch.",
+        "es": "El precio actual cruzó un umbral: bajo, normal o alto."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": { "en": "Device", "fr": "Appareil", "de": "Gerät", "es": "Dispositivo" }
         },
         {
-          "key": "target",
+          "key": "level",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New level",
+            "fr": "Nouveau niveau",
+            "de": "Neues Niveau",
+            "es": "Nuevo nivel"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "low",
+              "label": { "en": "Low", "fr": "Bas", "de": "Niedrig", "es": "Bajo" }
+            },
+            {
+              "value": "normal",
+              "label": { "en": "Normal", "fr": "Normal", "de": "Normal", "es": "Normal" }
+            },
+            {
+              "value": "high",
+              "label": { "en": "High", "fr": "Élevé", "de": "Hoch", "es": "Alto" }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "level",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New level",
+            "fr": "Nouveau niveau",
+            "de": "Neues Niveau",
+            "es": "Nuevo nivel"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Current price ($/kWh)",
+            "fr": "Prix actuel ($/kWh)",
+            "de": "Aktueller Preis ($/kWh)",
+            "es": "Precio actual ($/kWh)"
+          }
+        },
+        {
+          "key": "next_price",
+          "type": "number",
+          "label": {
+            "en": "Next hour price ($/kWh)",
+            "fr": "Prix de l'heure suivante ($/kWh)",
+            "de": "Preis der nächsten Stunde ($/kWh)",
+            "es": "Precio de la próxima hora ($/kWh)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh the prices",
+        "fr": "Actualiser les prix",
+        "de": "Preise aktualisieren",
+        "es": "Actualizar los precios"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Reads the Ameren prices now and returns the current price, the next hour price and the level.",
+        "fr": "Lit les prix d'Ameren maintenant et renvoie le prix actuel, celui de l'heure suivante et le niveau.",
+        "de": "Liest die Ameren-Preise jetzt und liefert aktuellen Preis, Preis der nächsten Stunde und Niveau.",
+        "es": "Lee los precios de Ameren ahora y devuelve el precio actual, el de la próxima hora y el nivel."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "current_price",
+          "type": "number",
+          "label": {
+            "en": "Current price ($/kWh)",
+            "fr": "Prix actuel ($/kWh)",
+            "de": "Aktueller Preis ($/kWh)",
+            "es": "Precio actual ($/kWh)"
+          }
+        },
+        {
+          "key": "next_price",
+          "type": "number",
+          "label": {
+            "en": "Next hour price ($/kWh)",
+            "fr": "Prix de l'heure suivante ($/kWh)",
+            "de": "Preis der nächsten Stunde ($/kWh)",
+            "es": "Precio de la próxima hora ($/kWh)"
+          }
+        },
+        {
+          "key": "level",
+          "type": "string",
+          "label": {
+            "en": "Level (low, normal, high)",
+            "fr": "Niveau (low, normal, high)",
+            "de": "Niveau (low, normal, high)",
+            "es": "Nivel (low, normal, high)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "price_status",
+      "label": {
+        "en": "Electricity price",
+        "fr": "Prix de l'électricité",
+        "de": "Strompreis",
+        "es": "Precio de la electricidad"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Current and next hour price, price level, today's average and maximum.",
+        "fr": "Prix actuel et de l'heure suivante, niveau, moyenne et maximum du jour.",
+        "de": "Preis jetzt und nächste Stunde, Preisniveau, Tagesdurchschnitt und -maximum.",
+        "es": "Precio actual y de la próxima hora, nivel, promedio y máximo de hoy."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
   ]
 }
