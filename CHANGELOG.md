@@ -10,6 +10,20 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Hourly Ameren Illinois prices: one device with four sensors (current price, next hour, day average and maximum), low and high thresholds, refresh interval and a "Test the connection" button.
+- Scene trigger `price_level_changed`, scene action `refresh_prices` and dashboard widget `price_status`.
+- German and Spanish translations of the manifest, the messages and the documentation.
+
+### Changed
+
+- The integration is cloud-only and limited to the United States (`countries: ["US"]`, Gladys 5.3.0 or later).
+
+### Removed
+
+- The template demo devices, the Open-Meteo example and their tests.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added
