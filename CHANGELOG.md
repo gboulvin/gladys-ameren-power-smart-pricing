@@ -10,8 +10,11 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
 
 - First version of the Ameren Power Smart Pricing integration, created from the Gladys JavaScript template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-ameren-power-smart-pricing/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-ameren-power-smart-pricing/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-ameren-power-smart-pricing/releases/tag/v1.1.0
