@@ -14,6 +14,17 @@ const logger = createLogger({ name: 'ameren' });
 export const AMEREN_URL = 'https://www.ameren.com/api/ameren/promotion/RtpHourlyPricesbyDate';
 export const TIME_ZONE = 'America/Chicago';
 
+// Built once: an Intl formatter holds native memory the GC does not see, so
+// creating one at every call grows the container's memory.
+const CENTRAL_FORMATTER = new Intl.DateTimeFormat('en-US', {
+  timeZone: TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  hourCycle: 'h23',
+});
+
 /**
  * Current local date (Central time) and hour (0-23) for an instant.
  * @param {Date} [now]
@@ -21,16 +32,7 @@ export const TIME_ZONE = 'America/Chicago';
  */
 export function centralTime(now = new Date()) {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: TIME_ZONE,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      hourCycle: 'h23',
-    })
-      .formatToParts(now)
-      .map((part) => [part.type, part.value]),
+    CENTRAL_FORMATTER.formatToParts(now).map((part) => [part.type, part.value]),
   );
   return { date: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) };
 }
